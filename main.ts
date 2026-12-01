@@ -193,6 +193,13 @@ await runBars({
             }
             legQty += fq;
             lastFillBar = raceBar - 1;
+          } else {
+            // The buy was rejected: the leg never opened, so the peak
+            // and trend flag seeded at decision time are void. (The
+            // door's last-entry clock keeps running from the attempt;
+            // dip and forced entries are unaffected.)
+            legPeak = 0n;
+            legTrend = false;
           }
         } else if (f.client_id.startsWith('leg-sell')) {
           legSellPending = false;
